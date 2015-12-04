@@ -49,17 +49,24 @@
 > b. Enabling Embargo functionality requires additional metadata fields to be captured in the deposit form (e.g. embargo date, embargo reason).
 > c. Does this UI framework support the idea of easily enabling (or disabling) features that require UI-level changes? In other words, in this framework, do you feel enabling Embargo functionality could be automated via a configuration (e.g. embargo.enabled=true)? Or would it require manual editing of the deposit form to add additional metadata fields?
 
-The embargo feature would be released as a separate addon, that depends on dspace-core. It could add new features, or modify existing ones. For example to show a lock icon when a bitstream is embargoed, it could reopen the bitstream model, to add e.g. an embargo date property, and it would extend the components that render bitstreams and modify them to show a lock based on the embargo date. Bear in mind that actually enforcing the embargo should still happen server side, the UI addon would simply ensure that the user knows they can't access the file without having to click it first.
+The embargo feature would be released as a separate addon, that depends on dspace-core. It could add new features, or modify existing ones. For example to show a lock icon when a bitstream is embargoed, it could reopen the bitstream model, to add e.g. an isUnderEmbargo property, and it could extend the components that render bitstreams and modify them to show a lock if isUnderEmbargo is true
+
+Bear in mind that actually enforcing the embargo should still happen server side, the UI addon would simply ensure that the user knows they can't access the file without having to click it first.
 
 For the same reason those extra submission form fields wouldn't need to be present in the ember addon. The submission steps used, and the fields within them should be determined server side. The UI should simply render whatever steps/fields the server returns.
 
 Enabling or disabling an addon can happen from the command-line, e.g.:
 `ember install dsember-embargo`
-Alternatively, because addons are simply NPM modules, they could also be added to/removed from the dsember app's package.json file
+Alternatively, because addons are NPM modules, they could also be added to/removed from the dsember app's package.json file
 
 
 > ##### How could this UI platform support new extensions/add-ons?
 > a. Assume that someone has created a new Streaming feature for DSpace which provides a streaming capability for Video/Audio content. How might this UI platform support overriding/overlaying the default Item View to make that streaming feature available?
+
+That would also be an ember addon. In the addon you'd create a new ember component for the video player, and then you could technically override the simple item view template, to render that component in the right spot.
+
+Instead of overriding the item view template inside the addon, you could also specify a generator that will automatically execute when the addon is installed. (this only happens when you use the `ember install` command, if you manually add the addon to package.json, you'll also need to execute the generator manually as well) That generator could copy dsember-core's simple item view template to the dsember app, if that hasn't happened already and then add the player component to the local version.
+
 
 
 ## Prototype Documentation
@@ -67,10 +74,20 @@ Alternatively, because addons are simply NPM modules, they could also be added t
 
 > 1) Describe the design of the prototype   (e.g. technologies/platforms used, including version of DSpace, etc.)?
 
+See [the introduction section](https://github.com/atmire/dsember#introduction) of README.md
+
 > 2) How do you install the prototype on a new system? (Note: we will be testing the installation of prototypes in order to evaluate the installation of the platform itself)
+
+See [the installation section](https://github.com/atmire/dsember#installation) of README.md
 
 > 3) How would you envision i18n (internationalization) support could be added to this UI prototype/platform in the future?
 
+See [the i18n section](https://github.com/atmire/dsember#i18n) of README.md
+
 > 4) How would you envision theming capabilities could be added to this UI prototype/platform in the future? In other words, how might local or third-party themes be installed or managed? Think of a theme as a collection of styles, fonts, logo, and page overrides.
 
+See [the theming section](https://github.com/atmire/dsember#theming) of README.md
+
 > 5) How would you envision supporting common DSpace authentication mechanisms (e.g. LDAP, Shibboleth) in this UI prototype/platform in the future?
+
+See [the authentication section](https://github.com/atmire/dsember#authentication) of README.md
