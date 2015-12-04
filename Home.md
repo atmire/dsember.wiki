@@ -46,7 +46,9 @@
 
 > ##### How could this UI platform support optional modules/features?
 > a. For example, Embargo is an existing optional feature within DSpace. While it is disabled by default, many sites choose to enable it.
+
 > b. Enabling Embargo functionality requires additional metadata fields to be captured in the deposit form (e.g. embargo date, embargo reason).
+
 > c. Does this UI framework support the idea of easily enabling (or disabling) features that require UI-level changes? In other words, in this framework, do you feel enabling Embargo functionality could be automated via a configuration (e.g. embargo.enabled=true)? Or would it require manual editing of the deposit form to add additional metadata fields?
 
 The embargo feature would be released as a separate addon, that depends on dspace-core. It could add new features, or modify existing ones. For example to show a lock icon when a bitstream is embargoed, it could reopen the bitstream model, to add e.g. an isUnderEmbargo property, and it could extend the components that render bitstreams and modify them to show a lock if isUnderEmbargo is true
