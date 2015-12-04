@@ -90,4 +90,4 @@ See [the theming section](https://github.com/atmire/dsember#theming) of README.m
 
 > 5) How would you envision supporting common DSpace authentication mechanisms (e.g. LDAP, Shibboleth) in this UI prototype/platform in the future?
 
-See [the authentication section](https://github.com/atmire/dsember#authentication) of README.md
+See [the authentication section](https://github.com/atmire/dsember#authenticationauthorization) of README.md
