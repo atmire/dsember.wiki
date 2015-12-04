@@ -65,9 +65,9 @@ Alternatively, because addons are NPM modules, they could also be added to/remov
 > ##### How could this UI platform support new extensions/add-ons?
 > a. Assume that someone has created a new Streaming feature for DSpace which provides a streaming capability for Video/Audio content. How might this UI platform support overriding/overlaying the default Item View to make that streaming feature available?
 
-That would also be an ember addon. In the addon you'd create a new ember component for the video player, and then you could technically override the simple item view template, to render that component in the right spot.
+That would also be an ember addon. In the addon you'd create a new ember component for the video player, and then you could override the simple item view template, to render that component in the right spot.
 
-Instead of overriding the item view template inside the addon, you could also specify a generator that will automatically execute when the addon is installed. (this only happens when you use the `ember install` command, if you manually add the addon to package.json, you'll also need to execute the generator manually as well) That generator could copy dsember-core's simple item view template to the dsember app, if that hasn't happened already and then add the player component to the local version.
+Instead of overriding the item view template inside the addon, you could also create a generator that will automatically execute when the addon is installed. (this only happens when you use the `ember install` command, if you manually add the addon to package.json, you'll also need to execute the generator manually as well) That generator could copy dsember-core's simple item view template to the dsember app, if that hasn't happened already and then add the player component to the local version.
 
 
 
