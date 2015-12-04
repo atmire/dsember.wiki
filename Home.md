@@ -36,6 +36,41 @@
   * In the dsember app, extend the application controller with a version that adds an extra [SidebarSection object](https://github.com/atmire/dsember-core/blob/master/addon/utils/sidebar-section.js) to the sidebarSections array. 
   * For an example see the [following gist](https://gist.github.com/artlowel/eacbfb25f85c26827315).
   * Note that you can call `this._super()` in a computed property to get the result of the computed property you're extending, in this case the sidebarSections that were already present in the parent version.
-  * You can add any type of component to the sidebar. The default is simple-section, the component that renders the menu's you see in the sidebar, but you can set the `componentName` property of the SidebarSection object to something else. That way you can for instance add a share widget to the sidebar, without having to modify the sidebar's template.
+  * You can add any type of component to the sidebar. The default is simple-section, the component that renders the menu's you see in the sidebar, but you can set the `componentName` property of the SidebarSection object to something else. That way you can for instance add a social sharing widget to the sidebar, without having to modify the sidebar's template.
   * To make the process of adding extra sections more convenient I was thinking of creating a SidebarService that would allow you to add sections from anywhere in the app or addons, but I didn't have the time to put this in to practice.
   * Of course, for the use case of static links at the bottom of the menu, a less technically-minded DSpace admin could also override [the sidebar template](https://github.com/atmire/dsember-core/blob/master/addon/templates/components/side-bar.hbs) and plunk down some html underneath the `{{each}}` loop.
+
+
+## Modularization Capabilities
+> A new DSpace UI should allow for / support common modularization needs. Based on your prototype, please describe (via documentation) how you feel this UI platform may (or may not) be able to achieve the modularization examples below:
+
+> ##### How could this UI platform support optional modules/features?
+> a. For example, Embargo is an existing optional feature within DSpace. While it is disabled by default, many sites choose to enable it.
+> b. Enabling Embargo functionality requires additional metadata fields to be captured in the deposit form (e.g. embargo date, embargo reason).
+> c. Does this UI framework support the idea of easily enabling (or disabling) features that require UI-level changes? In other words, in this framework, do you feel enabling Embargo functionality could be automated via a configuration (e.g. embargo.enabled=true)? Or would it require manual editing of the deposit form to add additional metadata fields?
+
+The embargo feature would be released as a separate addon, that depends on dspace-core. It could add new features, or modify existing ones. For example to show a lock icon when a bitstream is embargoed, it could reopen the bitstream model, to add e.g. an embargo date property, and it would extend the components that render bitstreams and modify them to show a lock based on the embargo date. Bear in mind that actually enforcing the embargo should still happen server side, the UI addon would simply ensure that the user knows they can't access the file without having to click it first.
+
+For the same reason those extra submission form fields wouldn't need to be present in the ember addon. The submission steps used, and the fields within them should be determined server side. The UI should simply render whatever steps/fields the server returns.
+
+Enabling or disabling an addon can happen from the command-line, e.g.:
+`ember install dsember-embargo`
+Alternatively, because addons are simply NPM modules, they could also be added to/removed from the dsember app's package.json file
+
+
+> ##### How could this UI platform support new extensions/add-ons?
+> a. Assume that someone has created a new Streaming feature for DSpace which provides a streaming capability for Video/Audio content. How might this UI platform support overriding/overlaying the default Item View to make that streaming feature available?
+
+
+## Prototype Documentation
+> Each prototype MUST be submitted with the following documentation. Some of this documentation includes brainstorms on how you feel this prototype or UI platform might be extended to support more advanced UI features. Please base your answers on what you know (or have learned) about this UI platform during the prototyping process.
+
+> 1) Describe the design of the prototype   (e.g. technologies/platforms used, including version of DSpace, etc.)?
+
+> 2) How do you install the prototype on a new system? (Note: we will be testing the installation of prototypes in order to evaluate the installation of the platform itself)
+
+> 3) How would you envision i18n (internationalization) support could be added to this UI prototype/platform in the future?
+
+> 4) How would you envision theming capabilities could be added to this UI prototype/platform in the future? In other words, how might local or third-party themes be installed or managed? Think of a theme as a collection of styles, fonts, logo, and page overrides.
+
+> 5) How would you envision supporting common DSpace authentication mechanisms (e.g. LDAP, Shibboleth) in this UI prototype/platform in the future?
