@@ -33,8 +33,8 @@
 
 > 6) How would someone add new links or an entire section to the navigation menu (e.g. links to other university pages)?
 
-  * In the dsember app, extend the application controller with a version that adds the extra option. 
+  * In the dsember app, extend the application controller with a version that adds an extra [SidebarSection object](https://github.com/atmire/dsember-core/blob/master/addon/utils/sidebar-section.js) to the sidebarSections array. 
   * For an example see the [following gist](https://gist.github.com/artlowel/eacbfb25f85c26827315).
-  * It boils down to adding additional SidebarSection objects to the controller's sidebarSections array.
   * Note that you can call `this._super()` in a computed property to get the result of the computed property you're extending, in this case the sidebarSections that were already present in the parent version.
+  * To make this process more convenient I was thinking of creating a SidebarService that would allow you to add sections from anywhere in the app or addons, but I didn't have the time to put this in to practice.
   * Of course, for the use case of static links at the bottom of the menu, a less technically-minded DSpace admin could also override [the sidebar template](https://github.com/atmire/dsember-core/blob/master/addon/templates/components/side-bar.hbs) and plunk down some html underneath the `{{each}}` loop.
