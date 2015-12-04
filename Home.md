@@ -13,8 +13,8 @@
 
   * override dsember-core's version of the template in the dsember app:
     * In the dsember directory, run the ember generator to generate the appropriate template:
-      * e.g. for [the header](https://github.com/atmire/dsember-core/blob/master/addon/templates/partials/-header.hbs): `ember g template partials/-header`
-    * Copy the contents from the dsember-core version, and edit as needed.
+      * e.g. for the header: `ember g template partials/-header`
+    * Copy the contents from [the dsember-core version](https://github.com/atmire/dsember-core/blob/master/addon/templates/partials/-header.hbs), and edit as needed.
 
 > 3) How would someone adjust the navigation bar to appear on left or right?
 
