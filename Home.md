@@ -100,3 +100,8 @@ See [the authentication section](https://github.com/atmire/dsember#authenticatio
 > 7) Edit/Create Item: The prototype should offer a basic capability to edit or create items via a simple web form. (Please no submission workflows as that is out of scope!) A single page form can serve both edit and create purposes. Not all metadata fields need be included, we are just looking for a simple example of a web form, including the ability to upload a file.
 
 As the REST API currently doesn't support creating new bitstreams, files can only be uploaded to replace an existing bitstream in the prototype. You can do so on the edit bitstream page, when logged in as an administrator
+
+**Edit (08/12/2015)**: I've since discovered that there *is* a way to create new Bitstreams using the REST API:
+> POST /items/{item id}/bitstreams - Add a bitstream to the specified item.
+
+When I was making the prototype I missed it, as I was looking for the word 'create' in the docs or a `bitstreams/new` endpoint.
